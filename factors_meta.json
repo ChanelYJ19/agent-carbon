@@ -5,6 +5,22 @@
   "global_avg_grid_intensity_gco2_per_kwh": 494.0,
   "global_avg_grid_source": "IEA World Energy Outlook 2022, global average electricity generation intensity",
   "models": {
+    "gpt-4o": {
+      "provider": "openai",
+      "input_wh_per_1m_tokens": 37.0,
+      "output_wh_per_1m_tokens": 250.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. No published inference energy data. Scaled from mid-tier model assumptions comparable to Claude Sonnet class."
+    },
+    "gpt-4o-mini": {
+      "provider": "openai",
+      "input_wh_per_1m_tokens": 12.0,
+      "output_wh_per_1m_tokens": 80.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Small efficient model; scaled from 8B-class H100 benchmark baseline (vLLM 2024)."
+    },
     "gpt-5": {
       "provider": "openai",
       "input_wh_per_1m_tokens": 180.0,

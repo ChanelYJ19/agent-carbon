@@ -9,7 +9,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agent-carbon"
-version = "0.1.0"
+version = "0.1.1"
 description = "Carbon emissions tracking for LLM agent frameworks"
 readme = "README.md"
 license = { text = "MIT" }

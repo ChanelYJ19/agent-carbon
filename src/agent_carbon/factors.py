@@ -55,6 +55,23 @@ FACTORS: dict[str, ModelFactors] = {
         estimated=True,
         source="Estimated; sub-8B class model, scaled from Llama-3.3-8B H100 benchmark baseline.",
     ),
+    # GPT-4o family: widely deployed, no published inference energy data.
+    # gpt-4o scaled from frontier-model assumptions; gpt-4o-mini scaled from
+    # 8B-class H100 benchmarks (similar efficiency class to Llama-3.3-8B).
+    "gpt-4o": ModelFactors(
+        provider="openai",
+        input_wh_per_1m=37.0,
+        output_wh_per_1m=250.0,
+        estimated=True,
+        source="Estimated; no published data. Scaled from mid-tier model assumptions, comparable to Claude Sonnet class.",
+    ),
+    "gpt-4o-mini": ModelFactors(
+        provider="openai",
+        input_wh_per_1m=12.0,
+        output_wh_per_1m=80.0,
+        estimated=True,
+        source="Estimated; small efficient model, scaled from 8B-class H100 benchmark baseline (vLLM 2024).",
+    ),
     # -- Anthropic -------------------------------------------------------------
     # Anthropic has not published per-model inference energy data.
     # Scaled from frontier-model assumptions and EcoLogITs framework
@@ -142,6 +159,8 @@ _KEYWORD_MAP: list[tuple[str, str]] = [
     ("gpt-5-nano", "gpt-5-nano"),
     ("gpt-5-mini", "gpt-5-mini"),
     ("gpt-5", "gpt-5"),
+    ("gpt-4o-mini", "gpt-4o-mini"),
+    ("gpt-4o", "gpt-4o"),
     ("gemini-2.5-pro", "gemini-2.5-pro"),
     ("gemini-2.5-flash", "gemini-2.5-flash"),
     ("llama-3.3-70b", "llama-3.3-70b"),
