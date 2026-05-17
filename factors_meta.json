@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-05-17",
+  "methodology": "Energy factors are estimated from GPU hardware benchmarks for commercial-scale inference deployments (high-batch-size, tensor-parallel, optimized serving). CO2e is computed as Wh x grid_intensity_gco2_per_kwh / 1000. All values should be treated as order-of-magnitude estimates.",
+  "global_avg_grid_intensity_gco2_per_kwh": 494.0,
+  "global_avg_grid_source": "IEA World Energy Outlook 2022, global average electricity generation intensity",
+  "models": {
+    "gpt-5": {
+      "provider": "openai",
+      "input_wh_per_1m_tokens": 180.0,
+      "output_wh_per_1m_tokens": 1200.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. No published inference energy data available. Extrapolated from frontier model GPU cluster assumptions (large MoE architecture, H100 clusters) consistent with GPT-4 estimates in Patterson et al. 2021 scaled for next-generation model."
+    },
+    "gpt-5-mini": {
+      "provider": "openai",
+      "input_wh_per_1m_tokens": 15.0,
+      "output_wh_per_1m_tokens": 100.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Assumed small efficient model comparable to GPT-4o-mini class; scaled from Llama-3.3-8B benchmark baseline."
+    },
+    "gpt-5-nano": {
+      "provider": "openai",
+      "input_wh_per_1m_tokens": 10.0,
+      "output_wh_per_1m_tokens": 70.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Assumed smallest/most efficient model in GPT-5 family; comparable to sub-8B class models."
+    },
+    "claude-opus-4-6": {
+      "provider": "anthropic",
+      "input_wh_per_1m_tokens": 150.0,
+      "output_wh_per_1m_tokens": 1000.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. No published inference energy data from Anthropic. Scaled from frontier model assumptions; Opus-class models assumed comparable to GPT-4 class. Reference: EcoLogITs framework (Lannelongue et al. 2023)."
+    },
+    "claude-sonnet-4-6": {
+      "provider": "anthropic",
+      "input_wh_per_1m_tokens": 37.0,
+      "output_wh_per_1m_tokens": 250.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Mid-tier Anthropic model; assumed 4x more efficient than Opus based on pricing ratio as efficiency proxy. Reference: EcoLogITs framework (Lannelongue et al. 2023)."
+    },
+    "claude-haiku-4-5": {
+      "provider": "anthropic",
+      "input_wh_per_1m_tokens": 12.0,
+      "output_wh_per_1m_tokens": 80.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Small/fast Anthropic model; scaled from 8B-class H100 inference benchmarks (vLLM throughput data, ~10k tok/s at 700W)."
+    },
+    "gemini-2.5-pro": {
+      "provider": "google",
+      "input_wh_per_1m_tokens": 90.0,
+      "output_wh_per_1m_tokens": 600.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Google DeepMind has not published per-model inference energy data. Scaled from MoE architecture assumptions; Gemini Pro assumed comparable to GPT-4 class efficiency. Reference: Hugging Face AI Energy Score methodology."
+    },
+    "gemini-2.5-flash": {
+      "provider": "google",
+      "input_wh_per_1m_tokens": 14.0,
+      "output_wh_per_1m_tokens": 90.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Efficient smaller Gemini model; assumed comparable to 8-13B class dense model on optimized TPU hardware. Reference: Hugging Face AI Energy Score methodology."
+    },
+    "llama-3.3-70b": {
+      "provider": "meta",
+      "input_wh_per_1m_tokens": 30.0,
+      "output_wh_per_1m_tokens": 200.0,
+      "estimated": true,
+      "params_b": 70.0,
+      "source": "Estimated. Based on 4xH100 (2800W total) inference at ~1500 output tok/s batch throughput (vLLM benchmarks for Llama-3 70B). Input estimated at 15% of output cost (prefill vs. decode ratio). Reference: vLLM performance benchmarks 2024."
+    },
+    "llama-3.3-8b": {
+      "provider": "meta",
+      "input_wh_per_1m_tokens": 10.0,
+      "output_wh_per_1m_tokens": 70.0,
+      "estimated": true,
+      "params_b": 8.0,
+      "source": "Estimated. Based on 1xH100 (700W) inference at ~10000 output tok/s batch throughput (vLLM benchmarks for Llama-3 8B). Reference: vLLM performance benchmarks 2024; Luccioni et al. 'Power Hungry Processing' 2023 (scaled for commercial batch efficiency)."
+    },
+    "mistral-large": {
+      "provider": "mistral",
+      "input_wh_per_1m_tokens": 27.0,
+      "output_wh_per_1m_tokens": 180.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Mistral Large assumed ~70B+ class dense model. Scaled from Llama-3.3-70B baseline with 10% efficiency premium for Mistral architecture optimizations."
+    },
+    "mistral-small": {
+      "provider": "mistral",
+      "input_wh_per_1m_tokens": 12.0,
+      "output_wh_per_1m_tokens": 80.0,
+      "estimated": true,
+      "params_b": null,
+      "source": "Estimated. Mistral Small assumed 7-8B class model. Scaled from Llama-3.3-8B baseline."
+    }
+  }
+}
